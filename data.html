@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数据准备 - 地图学新编教程</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+    <div class="header">
+        <h1>地图学新编教程</h1>
+        <p>地理信息科学专业实验课程</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="course.html">实验原理</a>
+        <a href="experiment.html">实验内容</a>
+        <a href="data.html">数据准备</a>
+       
+    </div>
+
+    <div class="main">
+        <div class="section">
+            <h2>实验数据概况</h2>
+            <p>
+                本次实验使用的数据包括栅格底图、矢量边界数据、专题属性数据等，
+                数据来源于实验教学库与公开地理空间数据平台。
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>实验数据列表</h2>
+            <table >
+                <tr>
+                    <th>数据类型</th>
+                    <th>文件名</th>
+                    <th>数据格式</th>
+                    <th>数据用途</th>
+                </tr>
+                <tr>
+                    <td>栅格地图</td>
+                    <td>base_map.tif</td>
+                    <td>TIFF</td>
+                    <td>地图配准基础底图</td>
+                </tr>
+                <tr>
+                    <td>矢量边界</td>
+                    <td>boundary.shp</td>
+                    <td>SHP</td>
+                    <td>区域边界与范围</td>
+                </tr>
+                <tr>
+                    <td>专题属性</td>
+                    <td>population.dbf</td>
+                    <td>DBF</td>
+                    <td>人口统计专题数据</td>
+                </tr>
+                <tr>
+                    <td>投影参数</td>
+                    <td>prj file</td>
+                    <td>PRJ</td>
+                    <td>坐标系统参数文件</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>数据预处理步骤</h2>
+            <ul>
+                <li>格式检查与数据格式转换</li>
+                <li>投影一致性检查与统一</li>
+                <li>数据裁剪与拼接</li>
+                <li>属性数据录入与规范化</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>地理信息网络服务上机实验 | 地图制图综合实验</p>
+    </div>
+    <script>// 页面加载后自动高亮当前导航
+window.onload = function() {
+    let links = document.querySelectorAll('.nav a');
+    let currentPage = window.location.pathname.split('/').pop();
+    links.forEach(a => {
+        if (a.getAttribute('href') === currentPage) {
+            a.style.fontWeight = 'bold';
+            a.style.color = '#ffeb3b';
+        }
+    });
+};
+
+// 点击内部链接提示
+document.querySelectorAll('.nav a').forEach(item => {
+    item.addEventListener('click', function(e) {
+        alert('正在打开：' + this.innerText);
+    });
+});</script>
+</div>
+
+</body>
+</html>

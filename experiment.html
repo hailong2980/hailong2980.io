@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>实验内容 - 地图学新编教程</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+    <div class="header">
+        <h1>地图学新编教程</h1>
+        <p>地理信息科学专业实验课程</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="course.html">实验原理</a>
+        <a href="experiment.html">实验内容</a>
+        <a href="data.html">数据准备</a>
+        
+    </div>
+
+    <div class="main">
+        <div class="section">
+            <h2>实验一：地图配准</h2>
+            <ul>
+                <li>加载待配准栅格地图</li>
+                <li>选取控制点并记录坐标</li>
+                <li>检查均方根误差（RMS）</li>
+                <li>完成校正与输出</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>实验二：地图投影</h2>
+            <ul>
+                <li>定义或修改坐标系</li>
+                <li>设置投影参数</li>
+                <li>进行投影转换</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>实验三：专题地图制作</h2>
+            <ul>
+                <li>加载底图与专题数据</li>
+                <li>选择分级色彩/符号法</li>
+                <li>添加图例、比例尺、指北针</li>
+                <li>布局输出专题地图</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>实验成果记录表</h2>
+            <table>
+                <tr>
+                    <th>实验项目</th>
+                    <th>完成情况</th>
+                    <th>结果文件</th>
+                </tr>
+                <tr>
+                    <td>地图配准</td>
+                    <td>已完成</td>
+                    <td>配准后图像.tif</td>
+                </tr>
+                <tr>
+                    <td>地图投影</td>
+                    <td>已完成</td>
+                    <td>投影后数据.shp</td>
+                </tr>
+                <tr>
+                    <td>专题地图制作</td>
+                    <td>已完成</td>
+                    <td>专题图.jpg</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>地理信息网络服务上机实验 | 地图制图综合实验</p>
+    </div>
+    <script>// 页面加载后自动高亮当前导航
+window.onload = function() {
+    let links = document.querySelectorAll('.nav a');
+    let currentPage = window.location.pathname.split('/').pop();
+    links.forEach(a => {
+        if (a.getAttribute('href') === currentPage) {
+            a.style.fontWeight = 'bold';
+            a.style.color = '#ffeb3b';
+        }
+    });
+};
+
+// 点击内部链接提示
+document.querySelectorAll('.nav a').forEach(item => {
+    item.addEventListener('click', function(e) {
+        alert('正在打开：' + this.innerText);
+    });
+});</script>
+</div>
+
+</body>
+</html>

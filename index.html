@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>地图学新编教程 - 首页</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+    <div class="header">
+        <h1>地图学新编教程</h1>
+        <p>地理信息科学专业实验课程</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="course.html">实验原理</a>
+        <a href="experiment.html">实验内容</a>
+        <a href="data.html">数据准备</a>
+       
+    </div>
+
+    <div class="main">
+        <div class="section">
+            <h2>课程实验概述</h2>
+            <p>
+                本次上机实验围绕地图学核心实践技能展开，主要包括三大内容：地图配准、地图投影、专题地图制作。
+                通过实验掌握栅格地图空间定位、投影转换与专题信息可视化的完整流程，提升地图制图与空间数据处理能力。
+            </p>
+            <p>
+                实验依托地理信息软件完成数据处理、投影设置、配准校正、地图整饰与输出。
+            </p>
+            <a href="https://baike.baidu.com/item/%E5%9C%B0%E5%9B%BE%E5%AD%A6/1749670"
+               target="_self"
+               title="了解更多">了解更多</a>
+        </div>
+
+        <div class="section">
+            <h2>实验基本信息</h2>
+            <table>
+                <tr>
+                    <th>实验项目</th>
+                    <th>主要工具</th>
+                    <th>实验目的</th>
+                </tr>
+                <tr>
+                    <td>地图配准</td>
+                    <td>ArcGIS</td>
+                    <td>实现栅格图像空间定位</td>
+                </tr>
+                <tr>
+                    <td>地图投影</td>
+                    <td>ArcGIS</td>
+                    <td>完成坐标系统转换与设置</td>
+                </tr>
+                <tr>
+                    <td>专题地图制作</td>
+                    <td>ArcGIS</td>
+                    <td>地理信息可视化表达</td>
+                </tr>
+            </table>
+        </div>
+
+        <img src="https://ts4.tc.mm.bing.net/th/id/ODL.e3493c64bc993a88cc737de4d104d3ea?w=312&h=200&c=12&rs=1&o=6&dpr=1.5&pid=AlgoBlockDebug" 
+             width="100"   
+             height="100"
+             alt="地图学新编教程"/>
+    </div>
+
+    <div class="footer">
+        <p>地理信息网络服务上机实验 | 地图制图综合实验</p>
+    </div>
+    <script>// 页面加载后自动高亮当前导航
+window.onload = function() {
+    let links = document.querySelectorAll('.nav a');
+    let currentPage = window.location.pathname.split('/').pop();
+    links.forEach(a => {
+        if (a.getAttribute('href') === currentPage) {
+            a.style.fontWeight = 'bold';
+            a.style.color = '#ffeb3b';
+        }
+    });
+};
+
+// 点击内部链接提示
+document.querySelectorAll('.nav a').forEach(item => {
+    item.addEventListener('click', function(e) {
+        alert('正在打开：' + this.innerText);
+    });
+});</script>
+</div>
+
+</body>
+</html>

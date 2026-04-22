@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>实验原理 - 地图学新编教程</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+    <div class="header">
+        <h1>地图学新编教程</h1>
+        <p>地理信息科学专业实验课程</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="course.html">实验原理</a>
+        <a href="experiment.html">实验内容</a>
+        <a href="data.html">数据准备</a>
+        
+    </div>
+
+    <div class="main">
+        <div class="section">
+            <h2>1. 地图配准原理</h2>
+            <p>
+                地图配准是将无坐标或坐标错误的栅格地图，通过地面控制点建立与真实地理坐标的对应关系，实现空间定位的过程。
+                通过多项式变换完成校正，使地图能够与矢量数据叠加分析。
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>2. 地图投影原理</h2>
+            <p>
+                地图投影是将地球椭球面上的地理坐标转换为平面坐标的过程。由于曲面展为平面必然产生变形，
+                因此需根据制图区域选择合适投影，控制角度、面积、长度变形。常用投影包括高斯—克吕格投影、墨卡托投影等。
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>常用地图投影对比</h2>
+            <table >
+                <tr>
+                    <th>投影名称</th>
+                    <th>变形特点</th>
+                    <th>适用区域</th>
+                </tr>
+                <tr>
+                    <td>高斯—克吕格</td>
+                    <td>角度无变形</td>
+                    <td>中纬度、分带制图</td>
+                </tr>
+                <tr>
+                    <td>墨卡托</td>
+                    <td>等角投影</td>
+                    <td>航海、世界地图</td>
+                </tr>
+                <tr>
+                    <td>阿尔伯斯</td>
+                    <td>等面积投影</td>
+                    <td>中国区域专题图</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>3. 专题地图制作原理</h2>
+            <p>
+                专题地图突出表示一种或多种地理要素，利用分级色彩、分级符号、统计图、点值等方法，
+                将属性数据可视化，配合地图整饰要素形成完整专题图。
+            </p>
+        </div>
+
+        
+    </div>
+
+    <div class="footer">
+        <p>地理信息网络服务上机实验 | 地图制图综合实验</p>
+    </div>
+    <script>// 页面加载后自动高亮当前导航
+window.onload = function() {
+    let links = document.querySelectorAll('.nav a');
+    let currentPage = window.location.pathname.split('/').pop();
+    links.forEach(a => {
+        if (a.getAttribute('href') === currentPage) {
+            a.style.fontWeight = 'bold';
+            a.style.color = '#ffeb3b';
+        }
+    });
+};
+
+// 点击内部链接提示
+document.querySelectorAll('.nav a').forEach(item => {
+    item.addEventListener('click', function(e) {
+        alert('正在打开：' + this.innerText);
+    });
+});</script>
+</div>
+
+</body>
+</html>
